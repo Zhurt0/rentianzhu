@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>用哥本哈根学城市经济学</title>
+<title>Build a metro line and watch land values</title>
 <style>
 .viz-root {
   color-scheme: light;
@@ -36,7 +36,7 @@
 html, body { margin: 0; }
 body.viz-root {
   background: var(--page); color: var(--text-primary);
-  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
 h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
@@ -95,89 +95,89 @@ ol.flow li:last-child { padding-bottom: 0; }
 </head>
 <body class="viz-root">
 <main>
-  <p style="margin:0 0 18px;font-size:14px"><a href="../index.html" style="color:inherit">← 回到首页</a></p>
-  <h1>用哥本哈根学城市经济学</h1>
-  <p class="lede">一个结论、一个可以动手玩的模型、一个真实案例，最后三道题检验自己。</p>
+  <p style="margin:0 0 18px;font-size:14px"><a href="../index.html" style="color:inherit">← Back to the start</a> · <a href="../../zh/urban-econ/models/land-value.html" lang="zh-Hans" style="color:inherit">中文</a></p>
+  <h1>Urban economics through Copenhagen</h1>
+  <p class="lede">One result, one model to play with, one real case, and three questions to test yourself at the end.</p>
 
   <section>
-    <div class="step">第 1 步 · 核心结论</div>
-    <h2>好东西最后都进了地价</h2>
-    <p class="thesis">人可以自由搬家，所以好地段的好处会被房价和地租刚好抵消。公共投资的收益，最终主要落在土地所有者手里。</p>
-    <p>这叫<strong>空间均衡</strong>。如果住在地铁站旁边每天省 30 分钟，却和别处一样便宜，人们就会涌过去，把那里的价格抬高，直到“住哪儿都一样划算”为止。</p>
-    <p>哥本哈根的特别之处：它没有让这笔增值白白流走，而是把它当成了修地铁的钱。</p>
+    <div class="step">Step 1 · The main result</div>
+    <h2>Good things end up in the price of land</h2>
+    <p class="thesis">People can move, so the advantages of a good location are exactly offset by its price. The returns to public investment end up mostly with whoever owns the land.</p>
+    <p>This is <strong>spatial equilibrium</strong>. If living beside a metro station saved thirty minutes a day and cost no more than anywhere else, people would pour in and bid the price up until every location was an equally good deal.</p>
+    <p>What is unusual about Copenhagen is that it did not let this gain leak away. It used it to pay for the metro.</p>
   </section>
 
   <section>
-    <div class="step">第 2 步 · 动手试试</div>
-    <h2>修一条地铁，地价会怎样变？</h2>
-    <p>下面是一座最简单的城市：所有人都去市中心上班，离得越远通勤越贵，所以地租越低。现在往外修一条地铁，站点附近的通勤成本大幅下降。拖动滑块，看地租曲线如何变化。</p>
+    <div class="step">Step 2 · Try it</div>
+    <h2>Build a metro line. What happens to land values?</h2>
+    <p>Below is the simplest possible city. Everyone works in the centre, commuting costs more the further out you live, and so rent falls with distance. Now a metro line is built outward, and commuting from near the station becomes much cheaper. Move the sliders and watch the rent curve.</p>
 
     <div class="controls">
-      <label>地铁站离市中心 <output id="oS"></output><input type="range" id="s" min="3" max="10" step="0.5" value="5"></label>
-      <label>普通通勤成本（每公里） <output id="oT"></output><input type="range" id="t" min="6" max="12" step="0.5" value="8"></label>
-      <label>地铁造价（每公里） <output id="oC"></output><input type="range" id="c" min="10" max="100" step="5" value="40"></label>
+      <label>Station distance from centre <output id="oS"></output><input type="range" id="s" min="3" max="10" step="0.5" value="5"></label>
+      <label>Ordinary commuting cost (per km) <output id="oT"></output><input type="range" id="t" min="6" max="12" step="0.5" value="8"></label>
+      <label>Metro construction cost (per km) <output id="oC"></output><input type="range" id="c" min="10" max="100" step="5" value="40"></label>
     </div>
 
     <div class="legend">
-      <span><i style="border-color:var(--series-1)"></i>有地铁</span>
-      <span><i style="border-color:var(--series-2)"></i>无地铁</span>
-      <span><i class="sw"></i>地价增量</span>
+      <span><i style="border-color:var(--series-1)"></i>With metro</span>
+      <span><i style="border-color:var(--series-2)"></i>Without metro</span>
+      <span><i class="sw"></i>Gain in land value</span>
     </div>
     <div class="chartwrap">
-      <svg id="chart" viewBox="0 0 820 380" role="img" aria-label="有地铁与无地铁时，地租随离市中心距离变化的曲线"></svg>
+      <svg id="chart" viewBox="0 0 820 380" role="img" aria-label="Land rent by distance from the centre, with and without the metro"></svg>
       <div id="tip"></div>
     </div>
 
     <div class="tiles">
-      <div class="tile"><div class="k">地价总增量</div><div class="v" id="vGain"></div><div class="s">阴影面积</div></div>
-      <div class="tile"><div class="k">地铁总造价</div><div class="v" id="vCost"></div><div class="s">每公里造价 × 线路长度</div></div>
-      <div class="tile"><div class="k">增量 ÷ 造价</div><div class="v" id="vCov"></div><div class="s" id="vVerdict"></div></div>
+      <div class="tile"><div class="k">Total gain in land value</div><div class="v" id="vGain"></div><div class="s">The shaded area</div></div>
+      <div class="tile"><div class="k">Total cost of the metro</div><div class="v" id="vCost"></div><div class="s">Cost per km × length of line</div></div>
+      <div class="tile"><div class="k">Gain ÷ cost</div><div class="v" id="vCov"></div><div class="s" id="vVerdict"></div></div>
     </div>
-    <p class="muted">这是示意模型，单位是指数，不是真实的克朗数字。假设：市中心地租为 100，城市外围地租底线为 10，地铁每公里通勤成本为 2，只算 20 公里以内。</p>
+    <p class="muted">This is an illustrative model. The units are index points, not kroner. Assumptions: rent at the centre is 100, the floor outside the city is 10, commuting by metro costs 2 per km, and only the first 20 km are counted.</p>
 
-    <h3>注意三件事</h3>
-    <p>一，蓝线在地铁站处鼓起一个包：站点附近的地突然变值钱了，没有任何人在这块地上多干了什么。<br>
-    二，城市边界向外推了：原来没人愿意住的远郊，现在有人愿意付钱了。这正是 1947 年 Finger Plan 让城市沿铁路“手指”生长的逻辑。<br>
-    三，把造价调高或把站点拉远，增量就可能盖不住造价。Henry George 定理说的是“在一定条件下够付”，不是“永远够付”。</p>
+    <h3>Three things to notice</h3>
+    <p>First, the blue line bulges at the station. Land near it is suddenly worth more, and nobody did anything to that land.<br>
+    Second, the edge of the city moves out. Places nobody would pay to live in now command a rent. This is the logic of the 1947 Finger Plan, which let the city grow along its railway &ldquo;fingers&rdquo;.<br>
+    Third, raise the construction cost or move the station further out and the gain may no longer cover the cost. The Henry George theorem says the gain is enough under certain conditions. It does not say it always is.</p>
 
     <details>
-      <summary>以表格查看数据</summary>
+      <summary>View the data as a table</summary>
       <table id="tbl"></table>
     </details>
   </section>
 
   <section>
-    <div class="step">第 3 步 · 真实案例</div>
-    <h2>Ørestad：用涨价的地修地铁</h2>
+    <div class="step">Step 3 · A real case</div>
+    <h2>Ørestad: a metro paid for by the land it made valuable</h2>
     <ol class="flow">
-      <li><strong>起点是一座快破产的城市。</strong>1990 年代初，哥本哈根失业率高，中产家庭搬去郊区，税基不断缩小。</li>
-      <li><strong>把空地装进一家公司。</strong>市政府和国家把 Amager 岛上的大片公有空地注入一家开发公司，也就是后来的 By &amp; Havn。</li>
-      <li><strong>先借钱，修地铁。</strong>公司以土地为底气借债修建地铁，首段在 2002 年通车。</li>
-      <li><strong>地涨价了，卖地还债。</strong>这一步就是上面图里的阴影面积：地铁创造的增值，由拥有土地的公共公司收回。</li>
-      <li><strong>复制。</strong>Nordhavn 和正在填海的人工岛 Lynetteholm，用的都是同一套办法。</li>
+      <li><strong>It began with a city close to bankruptcy.</strong> In the early 1990s Copenhagen had high unemployment, middle-class families were leaving for the suburbs, and the tax base kept shrinking.</li>
+      <li><strong>Empty land was put into a company.</strong> The city and the state transferred a large area of public land on Amager to a development company, later By &amp; Havn.</li>
+      <li><strong>Borrow first, build the metro.</strong> The company borrowed against the land to build the metro, and the first section opened in 2002.</li>
+      <li><strong>The land rose in value and was sold to repay the debt.</strong> This step is the shaded area in the chart above: the value created by the metro was collected by the public company that owned the land.</li>
+      <li><strong>Repeat.</strong> Nordhavn and the artificial island Lynetteholm, now being reclaimed, use the same method.</li>
     </ol>
   </section>
 
   <section>
-    <div class="step">第 4 步 · 代价</div>
-    <h2>宜居和住不起，是同一件事的两面</h2>
-    <p>开发公司背着债，就必须把地卖出最高价，于是有动力盖贵的房子。城市越好，地价越高，原来的居民越难留下。</p>
-    <p>回到第 1 步的结论：好处进了地价。对已经有房的人，这是财富；对还没进来的人，这是门槛。哥本哈根用这个机制救活了财政，也因此付出了住房负担的代价。</p>
+    <div class="step">Step 4 · The cost</div>
+    <h2>Liveable and unaffordable are two sides of one thing</h2>
+    <p>A development company carrying debt has to sell land at the highest price, which gives it a reason to build expensive housing. The better the city, the dearer the land, and the harder it is for existing residents to stay.</p>
+    <p>Go back to the result in step 1: the benefit went into the land. For those who already own, that is wealth. For those not yet in, it is a barrier. Copenhagen used this mechanism to rescue its finances and paid for it in housing affordability.</p>
   </section>
 
   <section>
-    <div class="step">第 5 步 · 举一反三</div>
-    <h2>同一个逻辑，另外三个例子</h2>
+    <div class="step">Step 5 · The same logic elsewhere</div>
+    <h2>Three more examples of the same logic</h2>
     <div class="cards">
-      <div class="card"><div class="tag">土地供给</div><h3>Finger Plan</h3>城市只能沿五条铁路向外长，指间保留绿地。通勤方便了，但可建的地被限制，价格被推高。</div>
-      <div class="card"><div class="tag">价格管制</div><h3>租金管制</h3>1992 年以前的楼按成本定租，新楼自由定价。老租户不愿搬，新来的人只能排队或租贵的新房。</div>
-      <div class="card"><div class="tag">相对价格</div><h3>自行车</h3>骑车的人多，主要因为开车贵：登记税高、停车贵，而自行车道又快又直。2012 年拥堵收费没能通过。</div>
+      <div class="card"><div class="tag">Land supply</div><h3>Finger Plan</h3>The city may grow only along five railway lines, with green wedges kept between them. Commuting is easy, but buildable land is limited and prices are pushed up.</div>
+      <div class="card"><div class="tag">Price control</div><h3>Rent regulation</h3>Buildings from before 1992 have cost-based rents and new buildings are priced freely. Sitting tenants do not move, and newcomers queue or rent the expensive new flats.</div>
+      <div class="card"><div class="tag">Relative prices</div><h3>Bicycles</h3>So many people cycle mainly because driving is expensive: the registration tax is high, parking is dear, and the cycle lanes are fast and direct. A congestion charge failed in 2012.</div>
     </div>
   </section>
 
   <section>
-    <div class="step">第 6 步 · 自测</div>
-    <h2>三道题</h2>
+    <div class="step">Step 6 · Test yourself</div>
+    <h2>Three questions</h2>
     <div id="quiz"></div>
   </section>
 </main>
@@ -212,8 +212,8 @@ function draw() {
     svg.append(el('text', { x: M.l - 8, y: y(r) + 4, 'text-anchor': 'end', class: 'tick' }, r));
   }
   for (let d = 0; d <= DMAX; d += 5) svg.append(el('text', { x: x(d), y: H - M.b + 18, 'text-anchor': 'middle', class: 'tick' }, d));
-  svg.append(el('text', { x: (M.l + W - M.r) / 2, y: H - 6, 'text-anchor': 'middle' }, '离市中心的距离（km）'));
-  svg.append(el('text', { x: M.l - 40, y: 12 }, '地租（指数）'));
+  svg.append(el('text', { x: (M.l + W - M.r) / 2, y: H - 6, 'text-anchor': 'middle' }, 'Distance from the centre (km)'));
+  svg.append(el('text', { x: M.l - 40, y: 12 }, 'Land rent (index)'));
 
   const line = k => m.pts.map((p, i) => (i ? 'L' : 'M') + x(p.d).toFixed(1) + ' ' + y(p[k]).toFixed(1)).join('');
   const area = line('a') + m.pts.slice().reverse().map(p => 'L' + x(p.d).toFixed(1) + ' ' + y(p.b).toFixed(1)).join('') + 'Z';
@@ -223,10 +223,10 @@ function draw() {
   svg.append(el('path', { d: line('a'), fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
   svg.append(el('circle', { cx: x(m.s), cy: y(m.after(m.s)), r: 4.5, fill: 'var(--series-1)', stroke: 'var(--surface-1)', 'stroke-width': 2 }));
 
-  svg.append(el('text', { x: x(m.s) + 8, y: y(m.after(m.s)) - 10, class: 'lbl' }, '有地铁 · 地铁站'));
+  svg.append(el('text', { x: x(m.s) + 8, y: y(m.after(m.s)) - 10, class: 'lbl' }, 'With metro · station'));
   const floorB = (RMAX - RA) / m.t;
   const db = floorB > m.s + 1 ? (m.s + Math.min(floorB, DMAX)) / 2 : Math.max(1.5, floorB - 1.5);
-  svg.append(el('text', { x: x(db) - 8, y: y(m.before(db)) + 18, 'text-anchor': 'end', class: 'lbl' }, '无地铁'));
+  svg.append(el('text', { x: x(db) - 8, y: y(m.before(db)) + 18, 'text-anchor': 'end', class: 'lbl' }, 'Without metro'));
 
   svg.append(el('g', { id: 'hover', style: 'display:none' }));
   const hit = el('rect', { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b, fill: 'transparent' });
@@ -239,10 +239,10 @@ function draw() {
   $('vCov').textContent = Math.round(cov * 100) + '%';
   const v = $('vVerdict');
   v.className = 's verdict ' + (cov >= 1 ? 'ok' : 'no');
-  v.innerHTML = cov >= 1 ? '<span class="ic">✓</span>卖地足以付清地铁' : '<span class="ic">✕</span>卖地付不清，需要税收补贴';
+  v.innerHTML = cov >= 1 ? '<span class="ic">✓</span>Land sales pay for the metro' : '<span class="ic">✕</span>Land sales fall short; taxes must cover the rest';
 
   const rows = m.pts.filter(p => Number.isInteger(p.d) && p.d % 2 === 0);
-  $('tbl').innerHTML = '<tr><th>距离 km</th><th>无地铁</th><th>有地铁</th><th>增量</th></tr>' +
+  $('tbl').innerHTML = '<tr><th>Distance km</th><th>Without metro</th><th>With metro</th><th>Gain</th></tr>' +
     rows.map(p => `<tr><td>${p.d}</td><td>${p.b.toFixed(0)}</td><td>${p.a.toFixed(0)}</td><td>${(p.a - p.b).toFixed(0)}</td></tr>`).join('');
 }
 
@@ -258,7 +258,7 @@ function onMove(e) {
     el('circle', { cx: x(d), cy: y(b), r: 4, fill: 'var(--series-2)', stroke: 'var(--surface-1)', 'stroke-width': 2 }),
     el('circle', { cx: x(d), cy: y(a), r: 4, fill: 'var(--series-1)', stroke: 'var(--surface-1)', 'stroke-width': 2 })
   );
-  tip.innerHTML = `<b>距市中心 ${d} km</b><br><i style="background:var(--series-1)"></i>有地铁　${a.toFixed(0)}<br><i style="background:var(--series-2)"></i>无地铁　${b.toFixed(0)}<br>增量　<b>+${(a - b).toFixed(0)}</b>`;
+  tip.innerHTML = `<b>${d} km from the centre</b><br><i style="background:var(--series-1)"></i>With metro&nbsp; ${a.toFixed(0)}<br><i style="background:var(--series-2)"></i>Without metro&nbsp; ${b.toFixed(0)}<br>Gain&nbsp; <b>+${(a - b).toFixed(0)}</b>`;
   tip.style.display = 'block';
   const wrap = svg.parentElement.getBoundingClientRect();
   const cx = x(d) / W * box.width;
@@ -270,22 +270,22 @@ function onLeave() { $('hover').style.display = 'none'; tip.style.display = 'non
 draw();
 
 const QUIZ = [
-  { q: '市政府把港口的水治理干净了，可以下水游泳。按空间均衡，长期看谁受益最多？',
-    a: ['住在港口边的租客', '港口边土地和房产的所有者', '全市居民平均受益'], r: 1,
-    why: '租客得到了更好的环境，但房租会涨到把这份好处抵消掉。增值留在了土地所有者手里。' },
-  { q: 'Ørestad 模式能成立，最关键的前提是什么？',
-    a: ['地铁票价足够高', '修地铁之前，那片地就归公共部门所有', '哥本哈根人口足够多'], r: 1,
-    why: '地价增量归土地所有者。如果地是私人的，增值就被私人拿走，政府只能靠征税收回一部分。' },
-  { q: '在上面的模型里，把“普通通勤成本”调高，地铁带来的地价增量会怎样？',
-    a: ['变大，因为地铁省下的成本更多', '变小，因为大家更不愿意通勤', '不变'], r: 0,
-    why: '地价增量等于省下的通勤成本。开车越贵越堵，地铁越值钱。这也是哥本哈根让开车变贵之后，公共交通和自行车更有价值的原因。' }
+  { q: 'The city cleans up the harbour so that people can swim in it. Under spatial equilibrium, who gains most in the long run?',
+    a: ['Tenants living by the harbour', 'Owners of land and property by the harbour', 'All residents of the city, about equally'], r: 1,
+    why: 'Tenants get a better environment, and their rent rises until that benefit is offset. The gain stays with the landowners.' },
+  { q: 'What is the key condition for the Ørestad model to work?',
+    a: ['Metro fares are high enough', 'The land was publicly owned before the metro was built', 'Copenhagen has enough people'], r: 1,
+    why: 'The gain in land value goes to the owner. Had the land been private, private owners would have kept it, and the government could only have recovered part of it through tax.' },
+  { q: 'In the model above, what happens to the gain in land value when ordinary commuting cost is raised?',
+    a: ['It grows, because the metro saves more', 'It shrinks, because people commute less', 'It stays the same'], r: 0,
+    why: 'The gain in land value equals the commuting cost saved. The dearer and slower driving is, the more the metro is worth. That is also why public transport and cycling became more valuable once Copenhagen made driving expensive.' }
 ];
 $('quiz').innerHTML = QUIZ.map((q, i) => `<div class="q"><p>${i + 1}. ${q.q}</p>${q.a.map((a, j) => `<button data-i="${i}" data-j="${j}">${a}</button>`).join('')}<div class="fb" aria-live="polite"></div></div>`).join('');
 $('quiz').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const q = QUIZ[+b.dataset.i], ok = +b.dataset.j === q.r;
   b.classList.add(ok ? 'right' : 'wrong');
-  b.parentElement.querySelector('.fb').textContent = (ok ? '✓ 对。' : '✕ 再想想。') + (ok ? q.why : '');
+  b.parentElement.querySelector('.fb').textContent = (ok ? '✓ Right. ' : '✕ Think again.') + (ok ? q.why : '');
 });
 </script>
 </body>

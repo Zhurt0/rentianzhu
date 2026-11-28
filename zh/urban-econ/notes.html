@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话笔记 · Self Learning Sample: Urban Economics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← 回到首页</a> · <a href="../../urban-econ/notes.html" lang="en">EN</a></p>
+<h1>对话笔记</h1>
+<p class="lede">按提问的顺序整理。每一节的标题是当时问的问题。标了“未核对”的地方是凭记忆说的，没有打开原文确认。</p>
+
+<div class="toc"><ol>
+<li><a href="#q1">城市经济学最有意思的结论是什么？</a></li>
+<li><a href="#q2">有没有更有意思的模型？公司位置呢？</a></li>
+<li><a href="#evidence">新创立的小公司怎么选位置，有没有研究？</a></li>
+<li><a href="#ai">AI 公司有没有集群？</a></li>
+<li><a href="#why">两股力量已经解释得很好了，为什么还要研究别的？</a></li>
+<li><a href="#info">近处的好处我了解，远处的不了解，会不会有偏误？</a></li>
+<li><a href="#small">结论太小，而且我不喜欢所有人一个通勤成本</a></li>
+<li><a href="#gp">城市经济学和门诊医生有关系吗？</a></li>
+<li><a href="#closure">诊所关闭的研究，以及类似的论文</a></li>
+<li><a href="#online">在线问诊呢？</a></li>
+<li><a href="#denmark">丹麦不换医生，而且有单人诊所和多人诊所</a></li>
+<li><a href="#deep">有没有一个一直没问出口的问题？</a></li>
+</ol></div>
+
+<h2 id="q1">1. 城市经济学最有意思的结论是什么？</h2>
+<p class="thesis">城市里几乎所有的好东西，最后都会被资本化进地价。哥本哈根是少数把这个原理当成财政工具来用的城市。</p>
+<p>出发点是空间均衡：人可以自由搬家，所以好地段的好处会被房价和地租刚好抵消。公共投资的收益最终主要落在土地所有者手里。</p>
+<ul>
+<li><b>Ørestad</b>：1990 年代初哥本哈根接近破产。市政府和国家把 Amager 岛上的公有空地注入一家开发公司（后来的 By &amp; Havn），先借钱修地铁，再靠地铁带来的土地增值卖地还债。</li>
+<li><b>代价</b>：公司要还债，就必须把地卖出最高价。城市越宜居，地价越高。宜居和住不起是同一机制的两面。</li>
+<li><b>另外三个例子</b>：Finger Plan（1947）限制了土地供给；1992 年以前的楼受租金管制，造成错配；骑车的人多主要因为开车贵，而不是文化。</li>
+</ul>
+<p>→ <a href="models/land-value.html">可交互模型：修一条地铁，地价会怎样变</a></p>
+
+<h2 id="q2">2. 有没有更有意思的模型？公司位置呢？</h2>
+<p>Fujita–Ogawa 模型。它不再假设所有人去市中心上班，市中心在哪里、有几个，是算出来的。</p>
+<ul>
+<li><b>集聚力</b>：公司离别的公司越近，生产率越高，而且随距离衰减很快。</li>
+<li><b>分散力</b>：公司挤在一起，员工通勤就远，公司得付更高工资。</li>
+</ul>
+<p>三个结论：城市形态取决于这两股力量之比；同样的参数下可以有多个均衡，历史决定落在哪个；选址是协调博弈，新区要么长期起不来，要么过了临界点突然起来。</p>
+<p>对应到哥本哈根：Ørestad 早年企业入驻远低于预期；Finger Plan 的车站邻近原则等于由规划指定次中心；生物医药聚在北郊（Bagsværd、Lyngby）而不是市中心。</p>
+<p>→ <a href="models/firm-location.html">可交互模型：公司会去哪里</a></p>
+
+<h2 id="evidence">3. 新创立的小公司怎么选位置，有没有研究？</h2>
+<ul>
+<li><b>创业者基本留在原地。</b>Dahl 和 Sorenson 用丹麦登记数据发现，创业者倾向留在长期生活的地区，而且在那里公司存活更久、利润更高，效应大小和有本行业经验差不多。</li>
+<li><b>“近”的尺度小得惊人。</b>纽约的新企业主要受 1 英里以内的经济活动影响（Rosenthal 和 Strange）；曼哈顿广告业的交流好处在很小的片区内耗尽（Arzaghi 和 Henderson，常被引用的 750 米这个数字未核对）；共享办公楼里，相距超过 20 米的创业公司之间就没有知识溢出了（Roche、Oettl、Catalini）。</li>
+<li><b>小公司催生小公司。</b>周围的小企业比大企业更能带动新企业诞生。</li>
+<li><b>新公司去贵的地方。</b>柏林、汉堡、慕尼黑约 2.5 万家新数字企业的数据显示，同类公司多、租金高的网格里新公司更多（Hellwig）。</li>
+<li><b>长大后搬走。</b>Duranton 和 Puga 的“苗圃城市”：企业在多样化的城市试错，定型后搬去更便宜的地方。</li>
+</ul>
+<p><b>被修正的一处：</b>一开始的预测是“小公司去便宜的旧楼”。证据不支持“便宜”，支持的是“近”：小公司靠租很小的面积来负担高单价。</p>
+<p class="muted">局限：没有找到专门研究哥本哈根市内新公司选址的论文。丹麦的 CVR 企业登记是公开的，这是个可以自己做的题目。</p>
+
+<h2 id="ai">4. AI 公司有没有集群？</h2>
+<p>有，但要分尺度和类型。</p>
+<ul>
+<li>2025 年全球 AI 投资约 60% 流向旧金山湾区，但湾区只占交易笔数的约 22%。集中的是少数几家基础模型公司的巨额融资，不是公司数量。</li>
+<li>欧洲数量上分散：伦敦最大，但欧盟 75% 的 AI 创业公司分散在 95 个城市。</li>
+<li>解释：做模型的公司需要极少数顶尖研究员和巨额资本，集聚力极强；做应用的公司通过 API 调用模型，跟着客户和行业走，分布和普通软件公司差不多。</li>
+</ul>
+<p class="muted">哥本哈根市内 AI 公司的分布没有找到数据。</p>
+
+<h2 id="why">5. 两股力量已经解释得很好了，为什么还要研究别的？</h2>
+<p>两股力量是骨架，地位相当于供给和需求。它留下三类回答不了的问题：</p>
+<ul>
+<li><b>集聚好处是个黑箱。</b>里面至少有共享、匹配、学习三种机制，它们预测的城市形态几乎一样，政策含义完全不同。</li>
+<li><b>模型给方向，不给大小。</b>衰减尺度从 20 米到 1 英里都有；而且很难分清是位置让公司变好，还是好公司挑了好位置。</li>
+<li><b>多重均衡。</b>模型说哪些形态可能，说不出现实落在哪一个。</li>
+</ul>
+<p>还有四块模型没放进去的东西：城市是耐久品，历史会锁定；城市之间的均衡；谁住在谁旁边（Schelling 的隔离模型）；规则是谁定的（已有房的人投票，没搬来的人没有票）。</p>
+<p>更根本的理由：集聚是外部性，市场均衡一般不是最优的。两股力量解释城市<b>是</b>什么样，其余研究多半在回答它<b>应该</b>是什么样。</p>
+
+<h2 id="info">6. 近处的好处我了解，远处的不了解，会不会有偏误？</h2>
+<p>这是一条真实的研究线索：信息是第三股力量。先分两个版本，一是不确定性（看不清所以打折，这是理性的），二是误判（系统性低估远处，这才是偏误）。</p>
+<p>已有的证据（未核对细节）：基金经理偏向投离自己近的公司，而且在这些持仓上赚得更多（Coval 和 Moskowitz）；风投高度本地化；给低收入家庭提供高机会社区的信息后，搬去的比例大幅上升。</p>
+<p>继续往下推的四步（这部分是推理，不是引用）：</p>
+<ol>
+<li><b>完全理性的人也会偏向近处。</b>远处的信号模糊，理性的估计会被拉回平均值；而要选的是估计最高的地方，最高的几乎一定出在近处。不需要风险厌恶，也不需要心理偏误。</li>
+<li><b>不够理性的人会偏向远处。</b>把模糊信号当真，就会被远处某个看起来特别好的地方吸引。预测：搬得最远、事前了解最少的人，失望和回流的比例最高。</li>
+<li><b>距离其实不是地理距离。</b>信息沿着人走，不沿着公里走。公司开在创始人上一份工作附近，而不是家附近。</li>
+<li><b>这股力量和集聚好处可能是同一个东西。</b>待在集群里的好处之一，是它让你了解更多地方。密度是一种信息采样率。</li>
+</ol>
+<p>对 Ørestad 的补充解释：不只是没人愿意第一个去，也是没人知道去了会怎样。第一个去的人在替所有人做实验（Caplin 和 Leahy 用这个机制解释一条街为什么长期荒着然后突然兴起，未核对）。</p>
+<p class="muted">如果想把这个直觉写成模型，高斯过程是最自然的工具：各地点的好处在空间上相关，相关性随距离衰减，选址就成了探索与利用的问题。</p>
+
+<h2 id="small">7. 结论太小，而且我不喜欢所有人一个通勤成本</h2>
+<p>这两个不满是同一件事：大结论恰恰是在放弃“所有人一样”之后才出现的。以下凭记忆，数字未核对。</p>
+<ul>
+<li><b>性别工资差距有一部分是地理问题。</b>女性愿意用更低的工资换更短的通勤（Le Barbanchon、Rathelot、Roulet）；丹麦数据显示生第一个孩子后母亲会换到离家更近的工作（Kleven 等）。</li>
+<li><b>远程办公只给一部分人降了成本。</b>能远程的往外搬，服务他们的人留在原地而客户走了。</li>
+<li><b>骑车的人，通勤成本可能是负的。</b></li>
+<li><b>城市不再是所有人的上升通道。</b>没有大学学历的人在大城市的工资溢价基本消失了（Autor）。</li>
+<li><b>在哪里长大，改变一生的收入。</b>（Chetty 团队）</li>
+<li><b>住房管制拖累的是整个国家。</b>（Hsieh 和 Moretti，数字有争议）</li>
+</ul>
+<p>教科书用统一成本，是把它当脚手架，不是因为有人相信它。</p>
+
+<h2 id="gp">8. 城市经济学和门诊医生有关系吗？</h2>
+<p>有。一家诊所就是一家小公司，而它的价格是被管住的。以下丹麦制度细节未核对。</p>
+<ul>
+<li><b>不能调价的小公司。</b>诊费全国统一，位置不好不能靠价格补偿。于是医生按自己想住的地方选址，缺口出现在偏远地区和大城市较贫困的街区。</li>
+<li><b>资本化又出现了。</b>执业编号（ydernummer）数量受控、可以转让。好地段的好处没进诊费，进了诊所的转让价。</li>
+<li><b>医生也有本地偏向</b>，倾向在长大或受训的地方执业。</li>
+<li><b>病人的距离成本差异极大</b>，而成本最高的人恰好最需要看病。</li>
+<li><b>诊所也在集聚</b>：单人诊所减少，多人诊所增加。</li>
+</ul>
+
+<h2 id="closure">9. 诊所关闭的研究，以及类似的论文</h2>
+<p>医生退休或诊所关闭是近似随机的冲击，可以用来看病人的后果。</p>
+<ul>
+<li><b>丹麦</b>（Simonsen 等，Journal of Health Economics）：1998 到 2015 年，约 87.75 万名失去诊所的病人。换医生之后，针对特定慢性病开始用药的概率上升 30% 到 60%，检出增加。新医生会重新查一遍。</li>
+<li><b>美国 Medicare</b>（Sabety）：失去医生后一年内死亡率、急诊、住院上升，医患关系越长伤害越大。</li>
+<li><b>瑞士、德国</b>：就诊模式改变，但死亡率没有上升。</li>
+<li><b>瑞典</b>：连续性可以由诊所而不是个人维持。</li>
+</ul>
+<p>各国结果相反，本身就是一个题目。</p>
+<p>类似的论文：</p>
+<ul>
+<li><b>产科病房关闭</b>：瑞典的伤害主要来自接收医院变拥挤，而不是距离；美国产妇走远了，得到的照护质量反而更高。</li>
+<li><b>银行网点关闭</b>（Nguyen）：当地小企业贷款减少并持续长达六年，房贷只受暂时影响。靠了解的关系难以替代，标准化的业务谁做都一样。</li>
+<li><b>用意外的分离测量一段关系值多少</b>（未核对）：明星科学家、发明人、同事、CEO、创业者的去世；病人搬家；家庭搬家。</li>
+</ul>
+<p>放在一起看：距离往往不是真正起作用的东西；决定后果的是关系里有多少换不来的信息；丹麦那篇是例外，说明长期关系同时积累了信息和惰性。</p>
+
+<h2 id="online">10. 在线问诊呢？</h2>
+<ul>
+<li><b>Dahlstrand，“Defying Distance?”</b>：瑞典在线平台上约 20 万名病人被近似随机地分给约 150 名医生。把高风险病人配给擅长分诊的医生，可避免的住院减少约 20%。线下只能配到家附近的医生，所以医疗质量和街区收入绑在一起；线上可以解开这个绑定。</li>
+<li><b>以色列</b>（Zeltzer 等）：远程问诊从约 5% 升到稳定的约 20%。就诊次数增加 3.5%，每次病程成本下降 5%，没有发现漏诊。</li>
+<li><b>瑞典</b>（Ellegård 等）：线上只是部分替代线下，总问诊次数增加了。</li>
+<li><b>丹麦</b>：视频只占全科问诊的很小一部分，各诊所之间差别很大。</li>
+<li><b>美国</b>：疫情期间城乡的远程医疗差距扩大了。</li>
+</ul>
+<p>放回前面的讨论：距离没有消失，只是换成了数字能力、语言、医生是否提供；它把“关系”和“距离”拆开了；最值得做的问题是，线上问诊普及之后，线下诊所的关闭变多还是变少，发生在哪里。</p>
+
+<h2 id="denmark">11. 丹麦不换医生，而且有单人诊所和多人诊所</h2>
+<p>丹麦每个人登记在一家诊所名下，很少主动换，所以在线问诊基本是和自己的医生视频。多人诊所还要再分（未核对）：</p>
+<ul>
+<li><b>单人诊所</b>：一位医生，一份名单。</li>
+<li><b>合伙诊所</b>：几位医生共用一份名单，今天见谁看排班。</li>
+<li><b>合用场地的诊所</b>：共用房子和员工，各有各的名单。</li>
+</ul>
+<p>这个区别能把文献里一直分不开的两样东西拆开：<b>和某个医生的关系</b>，以及<b>去某个地点</b>。同样是医生退休，三种诊所里病人失去的东西不一样。合伙诊所里还天然存在“换医生”：今天见谁取决于谁有空，而距离、诊所、病人都没变。</p>
+
+<h2 id="deep">12. 有没有一个一直没问出口的问题？</h2>
+<p class="thesis">人留在熟悉的地方、熟悉的关系里，是因为那里真的更好，还是因为别处没被看见？而且当事人自己能分得清吗？</p>
+<p>每一次提起兴趣，都是在这个问题的不同侧面：多重均衡、信息直觉、不喜欢统一的通勤成本、诊所关闭、丹麦不换医生、单人与多人诊所、在线问诊。</p>
+<ul>
+<li>留下的人只观察到留下的结果，所以无法从自己的经验里知道离开会怎样。</li>
+<li>“满意”不能证明“选对了”。</li>
+<li>唯一能看到答案的时刻，是有人被外力推出去的时候。所以关闭、退休、拆迁这类事件才这么有价值。</li>
+</ul>
+<p>这不是一个关于城市的问题。城市、公司选址、医生，只是它出现的地方。三个短篇写的都是它：<a href="stories/two-stops.html">两站地</a>、<a href="stories/the-first.html">第一个</a>、<a href="stories/surveyor.html">测绘员的报告</a>。</p>
+
+<hr>
+<h2>文献与来源</h2>
+<h3>公司选址</h3>
+<ul class="src">
+<li><a href="https://ideas.repec.org/a/inm/ormnsc/v58y2012i6p1059-1071.html">Dahl &amp; Sorenson, Home Sweet Home (Management Science 2012)</a></li>
+<li><a href="https://www.newyorkfed.org/medialibrary/media/research/epr/05v11n2/0512rose.pdf">Rosenthal &amp; Strange, The Geography of Entrepreneurship in the New York Metropolitan Area</a></li>
+<li><a href="https://www.nber.org/system/files/chapters/c7984/c7984.pdf">Rosenthal &amp; Strange, Small Establishments/Big Effects</a></li>
+<li><a href="https://ideas.repec.org/a/oup/restud/v75y2008i4p1011-1038.html">Arzaghi &amp; Henderson, Networking off Madison Avenue (REStud 2008)</a></li>
+<li><a href="https://www.scheller.gatech.edu/directory/research/strategy-innovation/oettl/pdf/roc-2023-mgtsci.pdf">Roche, Oettl &amp; Catalini, Proximate (Co-)Working</a></li>
+<li><a href="https://link.springer.com/article/10.1007/s00168-024-01299-6">Hellwig, Tech hubs within cities (Annals of Regional Science 2024)</a></li>
+<li><a href="https://researchonline.lse.ac.uk/id/eprint/14917">Duranton &amp; Puga, Nursery Cities (AER 2001)</a></li>
+</ul>
+<h3>AI 公司的地理</h3>
+<ul class="src">
+<li><a href="https://www.brookings.edu/articles/mapping-the-ai-economy-which-regions-are-ready-for-the-next-technology-leap/">Brookings, Mapping the AI economy</a></li>
+<li><a href="https://content.dealroom.co/uploaded/2026/03/European-AI-report-2026-Dealroom-Prosus.pdf">Dealroom/Prosus, European AI report 2026</a></li>
+<li><a href="https://www.interface-eu.org/publications/european-ai-competitiveness-beyond-frontier-models">Interface, European AI competitiveness beyond frontier models</a></li>
+<li><a href="https://theaieconomy.substack.com/p/ai-vc-2025-bay-area-concentration">Half of All VC Dollars Went to AI in 2025</a></li>
+</ul>
+<h3>医生、诊所关闭</h3>
+<ul class="src">
+<li><a href="https://repec.econ.au.dk/repec/afn/wp/19/wp19_08.pdf">Discontinuity in care: Practice closures among primary care providers（丹麦，工作论文版）</a></li>
+<li><a href="https://bss.au.dk/en/aarhus-bss-nyheder/show/artikel/getting-a-new-physician-could-be-good-for-your-health">奥胡斯大学：Getting a new physician could be good for your health</a></li>
+<li><a href="https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI_WP_05-22.pdf">The Physician-Patient Match and Health Inequality (CEBI WP 05/22)</a></li>
+<li><a href="https://healthpolicy.fsi.stanford.edu/node/38794">Sabety, What Happens to Medicine Without the “Good Doctor”?</a></li>
+<li><a href="https://econpapers.repec.org/RePEc:wly:hlthec:v:30:y:2021:i:9:p:2004-2025">Bischof &amp; Kaiser (Health Economics 2021，瑞士)</a></li>
+<li><a href="https://www.rwi-essen.de/fileadmin/user_upload/RWI/Publikationen/Ruhr_Economic_Papers/REP_25_1192.pdf">Ellegård, Kjellsson &amp; Monsees（瑞典）</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31647590/">Does Physician Retirement Affect Patients? A Systematic Review</a></li>
+<li><a href="https://nber.org/papers/w26269">Fadlon &amp; Van Parys, Primary Care Physician Practice Styles and Patient Care</a></li>
+</ul>
+<h3>其他设施关闭</h3>
+<ul class="src">
+<li><a href="https://iza.org/publications/dp/11772/imprint">Avdic, Lundborg &amp; Vikström，瑞典产科病房关闭</a></li>
+<li><a href="https://nber.org/system/files/working_papers/w30986/w30986.pdf">Fischer, Royer &amp; White，美国产科关闭</a></li>
+<li><a href="https://www.aeaweb.org/doi/10.1257/app.20170543">Nguyen, Are Credit Markets Still Local? (AEJ: Applied 2019)</a></li>
+</ul>
+<h3>在线问诊</h3>
+<ul class="src">
+<li><a href="https://researchonline.lse.ac.uk/id/eprint/118042">Dahlstrand, Defying distance? The provision of services in the digital age</a></li>
+<li><a href="https://www.nber.org/papers/w28978">Zeltzer et al., The Impact of Increased Access to Telemedicine</a></li>
+<li><a href="https://gupea.ub.gu.se/handle/2077/68545">Ellegård, Kjellsson &amp; Mattisson, An App Call a Day Keeps the Patient Away?</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11300968/">Video consultation in general practice during COVID-19: a register-based study in Denmark</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9993180">VA 城乡远程医疗差距研究</a></li>
+</ul>
+
+<footer>Self Learning Sample: Urban Economics · 一次与 AI 的对话整理而成。文中标注“未核对”的内容请以原始文献为准。</footer>
+</main>
+</body>
+</html>
