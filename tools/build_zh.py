@@ -35,6 +35,7 @@ PAPER = "<em>The Role of Employment and Employers in Mental Health</em>"
 
 # (English fragment, Chinese fragment). Applied to every page that contains it.
 COMMON = [
+    ('<p class="motto">One day in AI is a year on Earth.</p>', '<p class="motto">AI 一天，人间一年。</p>'),
     ('<span class="draft-note">(draft coming soon)</span>', '<span class="draft-note">（初稿即将发布）</span>'),
     ("<span>Department of Economics</span>", "<span>经济学系</span>"),
     ("<h1>Rentian Zhu</h1>", "<h1>朱任天</h1>"),
