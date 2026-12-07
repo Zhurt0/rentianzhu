@@ -26,7 +26,7 @@ Showcases Rentian's research work, including:
 - Research Interests
 
 ### Teaching and Talks
-Separate sub-pages (`teaching.html`, `talks.html`) list courses taught and conference presentations with downloadable slides.
+A separate sub-page (`teaching.html`) lists courses taught; talks and presentations are listed under each paper on the home page.
 
 ### Contact
 Provides multiple ways to connect with Rentian, including:
