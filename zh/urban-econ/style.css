@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --page: #f9f9f9; --surface: #ffffff;
+  --page: #F9F8F5; --surface: #ffffff;
   --text: #191919; --muted: #666666;
   --line: rgba(11,11,11,0.10); --rule: #c2c2c2;
   --accent: #257de0;
