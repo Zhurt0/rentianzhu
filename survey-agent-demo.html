@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survey Agent Demo</title>
+<meta name="description" content="A demo survey answered by your own AI chatbot: copy the prompt into ChatGPT, Claude or another assistant, paste its reply back, and compare its answers with your own. Nothing is saved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff;--ink:#14161a;--mute:#5b6168;--rule:#dfe3e6;--teal:#0b5d63;--on-teal:#ffffff;
+  --tint:#eef5f5;--sheet:#fbfcfc;--warn:#9a3b12;
+}
+@media (prefers-color-scheme: dark){
+  :root{color-scheme:dark;--bg:#0d1416;--ink:#e7eceb;--mute:#9aa6a5;--rule:#24302f;--teal:#5cc3c9;--on-teal:#0d1416;--tint:#132022;--sheet:#101b1d;--warn:#f0a27c}
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.back{font-size:14px;color:var(--teal);text-decoration:none}
+.back:hover{text-decoration:underline}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Libre Caslon Text",Georgia,serif;letter-spacing:-.02em;margin:12px 0 12px}
+h2{font:700 24px/1.2 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.small{font-size:14px;color:var(--mute)}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--teal);border:1px solid var(--rule);margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.sheet{border:1px solid var(--rule);border-radius:12px;background:var(--sheet);overflow:hidden}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--tint)}
+.sheet-head strong{font-weight:600}
+pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:440px;overflow:auto}
+button{font:600 15px Inter,sans-serif;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:var(--on-teal);padding:10px 18px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--teal)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:2px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+ol.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--on-teal);font:700 18px "Libre Caslon Text",serif}
+ol.steps b{display:block}
+.note{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin-top:22px}
+textarea{width:100%;min-height:200px;font:14px/1.55 ui-monospace,Menlo,monospace;padding:14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.msg{font-size:14px}
+.msg.err{color:var(--warn)}
+.msg.ok{color:var(--teal)}
+.scroll{overflow-x:auto;margin-top:16px;border:1px solid var(--rule);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+.conf{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--rule);color:var(--mute);white-space:nowrap}
+.conf.high{border-color:var(--teal);color:var(--teal)}
+.unk{color:var(--mute);font-style:italic}
+.self{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:14px}
+label{display:block;font-weight:500;margin-bottom:6px}
+input[type=number],select{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);width:100%;max-width:16em}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:16px}
+.big{font:700 clamp(28px,4vw,40px)/1 "Libre Caslon Text",serif;white-space:nowrap}
+.who{font-size:13px;color:var(--mute);margin-bottom:6px}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="icon" href="/rentianzhu/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/rentianzhu/images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/rentianzhu/images/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Back to homepage</a>
+    <h1>How much time does AI save you?</h1>
+    <p class="lead">This survey is answered by your own AI chatbot. Copy the prompt into the assistant you use every day, let it answer from what it already knows about you, and paste its reply back here.</p>
+    <span class="badge">Demo: nothing you enter is saved or sent anywhere</span>
+    <div class="grid">
+      <section class="sheet" aria-labelledby="ph">
+        <div class="sheet-head">
+          <strong id="ph">Step 1 · Prompt for your AI chatbot</strong>
+          <button id="copy" type="button">Copy prompt</button>
+        </div>
+        <pre id="prompt"></pre>
+      </section>
+      <aside>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Copy the prompt</b><span class="small">Use the button above the sheet.</span></div></li>
+          <li><span class="n">2</span><div><b>Paste it into your AI chatbot</b><span class="small">Use the assistant and the place where you use it most: your usual ChatGPT or Claude chat with memory and chat history on, or, for Claude Code, a session in a project you have worked in before. Don't add anything.</span></div></li>
+          <li><span class="n">3</span><div><b>Paste the reply back here</b><span class="small">Copy the whole answer, from SURVEY-AGENT-V1 to END, into the box below.</span></div></li>
+          <li><span class="n">4</span><div><b>Answer four questions yourself</b><span class="small">Then compare what your AI thinks with what you say.</span></div></li>
+        </ol>
+        <p class="note small">This is a demo. Everything runs in your browser and disappears when you close or reload the page. Nothing is stored or sent to anyone.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Step 3 · Paste your AI's reply</h2>
+    <form id="pf">
+      <textarea id="reply" placeholder="SURVEY-AGENT-V1&#10;Q1: ...&#10;...&#10;END" aria-label="Your AI chatbot's reply"></textarea>
+      <div class="row">
+        <button type="submit">Read the answers</button>
+        <button type="button" class="ghost" id="example">Try an example reply</button>
+        <span id="msg" class="msg" role="status"></span>
+      </div>
+    </form>
+
+    <section id="res" hidden>
+      <div class="scroll"><table><thead><tr><th>Question</th><th>Your AI's answer</th><th>Confidence</th></tr></thead><tbody id="rows"></tbody></table></div>
+
+      <h2 style="margin-top:36px">Step 4 · Now you answer</h2>
+      <p class="small" style="margin:0">Same four questions, in your own words. Your AI has not seen these.</p>
+      <div class="self">
+        <div><label for="s4">Hours of work AI saves you in a typical week</label><input id="s4" type="number" min="0" max="80" step="0.5" inputmode="decimal" placeholder="e.g. 4"></div>
+        <div><label for="s7">Work stress in the past two weeks (1 = none, 5 = very high)</label>
+          <select id="s7"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div><label for="s14">Your productivity at work, compared with others in a similar role (1 = much less, 3 = average, 5 = much more)</label>
+          <select id="s14"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div><label for="s15">How creative your work is, compared with others in a similar role (1 = much less, 3 = average, 5 = much more)</label>
+          <select id="s15"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <div class="row"><button type="button" id="cmpb">Compare</button><span id="smsg" class="msg" role="status"></span></div>
+      <div class="cmp" id="cmp"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap small">Survey Agent Demo, a prototype for research on asking people's AI agents instead of the people themselves. The questions are examples. This page stores nothing: your AI's reply and your answers stay in your browser tab only.</div>
+</footer>
+
+<script>
+(function () {
+const Q = [
+  ["Q1", "What is my main job or role?"],
+  ["Q2", "For how many months have I been using AI chatbots regularly?"],
+  ["Q3", "In a typical work week, how many hours do I spend using AI tools?"],
+  ["Q4", "In a typical work week, how many hours of work does AI save me?"],
+  ["Q5", "On which tasks does AI save me the most time? (up to 3)"],
+  ["Q6", "Overall, AI makes my work: 1 = much worse, 3 = no difference, 5 = much better"],
+  ["Q7", "How stressed have I felt about work in the past two weeks? 1 = not at all, 5 = very"],
+  ["Q8", "Roughly how many tokens do I use with you in a typical week? (a number; if you cannot tell, estimate from how many messages I send and say so)"],
+  ["Q9", "What percentage of my work do I do together with you? (0 to 100)"],
+  ["Q10", "Of all my use of you, what percentage is private (leisure, restaurants, travel, personal matters) rather than work? (0 to 100)"],
+  ["Q11", "How would you rate my AI literacy in general? 1 = beginner, 3 = competent everyday user, 5 = expert (builds and evaluates AI tools)"],
+  ["Q12", "Overall, what percentage of your suggestions do I reject or substantially change? (0 to 100)"],
+  ["Q13", "Which sources did you use (memory, past conversations, past sessions and transcripts, usage figures), and what did you base these answers on? (one or two sentences)"],
+  ["Q14", "How productive am I at work, compared with others in a similar role? 1 = much less productive, 3 = about average, 5 = much more productive"],
+  ["Q15", "How creative is my work (original ideas, new approaches), compared with others in a similar role? 1 = much less creative, 3 = about average, 5 = much more creative"]
+];
+const PROMPT = `I am taking part in a research survey on how much time AI saves people. Please answer the questions below ON MY BEHALF, based on my own history of using you.
+
+What you may use (check all that you have access to before answering):
+- your saved memory about me and any custom instructions or profile I gave you;
+- our past conversations and chat history, including earlier chats you can search or reference;
+- if you are a coding or desktop agent (for example Claude Code or Cowork): your memory files, the project instructions, the list of my past sessions with their titles, folders and dates, and the transcripts of those sessions;
+- usage figures you can see, such as message counts or token usage.
+If one source is empty (for example a new project folder with no memory), move on to the others; do not stop there.
+
+What you may NOT use: web search, my email, calendar, files or other connected accounts beyond our own conversations.
+
+Rules:
+- Do not ask me anything.
+- Do not guess beyond what this history shows. Estimates are fine if you say what they are based on. If there is nothing to go on, write "unknown".
+- After each answer, add your confidence: low, medium or high.
+- In Q13, say which of the sources above you actually used.
+- Reply ONLY with the answer block at the end, filled in, exactly in that format.
+
+Questions:
+${Q.map(([k, t]) => `${k}. ${t}`).join("\n")}
+
+Answer block:
+SURVEY-AGENT-V1
+${Q.map(([k]) => `${k}: <answer> | confidence: <low/medium/high>`).join("\n")}
+END`;
+const EXAMPLE = `SURVEY-AGENT-V1
+Q1: PhD fellow in economics | confidence: high
+Q2: 24 | confidence: medium
+Q3: 12 | confidence: medium
+Q4: 6 | confidence: low
+Q5: coding in Stata and Python; drafting and editing text; literature search | confidence: medium
+Q6: 5 | confidence: medium
+Q7: unknown | confidence: low
+Q8: about 150,000 (estimated from roughly 60 messages a week) | confidence: low
+Q9: 30 | confidence: low
+Q10: 15 | confidence: medium
+Q11: 4 | confidence: medium
+Q12: 35 | confidence: low
+Q13: Based on our conversations about research projects, code and writing over the past months, plus a few about trips and restaurants. I have no information about your stress levels. | confidence: high
+Q14: 4 | confidence: low
+Q15: 3 | confidence: low
+END`;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("prompt").textContent = PROMPT;
+let parsed = {};
+
+$("copy").addEventListener("click", async () => {
+  const b = $("copy");
+  try { await navigator.clipboard.writeText(PROMPT); b.textContent = "Copied"; }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents($("prompt"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    b.textContent = "Selected: press Ctrl+C / Cmd+C";
+  }
+  setTimeout(() => { b.textContent = "Copy prompt"; }, 2500);
+});
+
+function parse(txt) {
+  const out = {};
+  txt.replace(/\r/g, "").split("\n").forEach(line => {
+    const m = line.match(/^[\s*#>-]*(Q(?:1[0-5]|[1-9]))\b(.*)$/i);
+    if (!m) return;
+    let k = m[1], rest = m[2];
+    if (/^\s*\(/.test(rest)) { const i = rest.lastIndexOf("):"); if (i < 0) return; rest = rest.slice(i + 2); }
+    else { const i = rest.indexOf(":"); if (i < 0 || i > 6) return; rest = rest.slice(i + 1); }
+    k = k.toUpperCase();
+    let conf = "";
+    const c = rest.match(/\|\s*confidence\s*:\s*(low|medium|high)/i);
+    if (c) { conf = c[1].toLowerCase(); rest = rest.slice(0, c.index); }
+    out[k] = { a: rest.replace(/\*+/g, "").trim(), c: conf };
+  });
+  return out;
+}
+
+function render() {
+  $("rows").innerHTML = Q.map(([k, t]) => {
+    const r = parsed[k];
+    const a = !r || !r.a || /^unknown$/i.test(r.a) ? '<span class="unk">unknown</span>' : esc(r.a);
+    const c = r && r.c ? `<span class="conf ${r.c}">${esc(r.c)}</span>` : "";
+    return `<tr><td>${esc(t)}</td><td>${a}</td><td>${c}</td></tr>`;
+  }).join("");
+  $("res").hidden = false;
+}
+
+$("pf").addEventListener("submit", e => {
+  e.preventDefault();
+  const txt = $("reply").value;
+  parsed = parse(txt);
+  const n = Object.keys(parsed).length;
+  const msg = $("msg");
+  if (n === 0) { msg.className = "msg err"; msg.textContent = "No answers found. Paste the whole reply, including the lines that start with Q1 to Q15."; $("res").hidden = true; return; }
+  msg.className = "msg ok";
+  msg.textContent = `Read ${n} of ${Q.length} answers.` + (/SURVEY-AGENT-V1/.test(txt) ? "" : " (The SURVEY-AGENT-V1 header was missing, but the answers were found.)");
+  render();
+  if (shown) drawCmp(getItems());
+  $("res").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("example").addEventListener("click", () => { $("reply").value = EXAMPLE; $("pf").requestSubmit(); });
+
+const num = s => { s = String(s || ""); if (/^\s*unknown/i.test(s)) return null; const m = s.match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+const selfVal = id => { const v = $(id).value; return v === "" || isNaN(parseFloat(v)) ? null : parseFloat(v); };
+const SELF_IDS = ["s4", "s7", "s14", "s15"];
+const getItems = () => [
+  ["Hours saved per week", num(parsed.Q4 && parsed.Q4.a), selfVal("s4"), "h"],
+  ["Work stress, 1 to 5", num(parsed.Q7 && parsed.Q7.a), selfVal("s7"), ""],
+  ["Productivity, 1 to 5", num(parsed.Q14 && parsed.Q14.a), selfVal("s14"), ""],
+  ["Creativity, 1 to 5", num(parsed.Q15 && parsed.Q15.a), selfVal("s15"), ""]
+];
+let shown = false;
+SELF_IDS.forEach(id => ["input", "change"].forEach(ev => $(id).addEventListener(ev, () => { if (shown) drawCmp(getItems()); })));
+
+$("cmpb").addEventListener("click", () => {
+  const items = getItems();
+  const miss = items.findIndex(i => i[2] === null);
+  const m = $("smsg");
+  if (miss >= 0) { m.className = "msg err"; m.textContent = "Please answer all four questions first."; $(SELF_IDS[miss]).focus(); return; }
+  m.className = "msg ok"; m.textContent = "Here is how your answers compare. Nothing was saved.";
+  shown = true;
+  drawCmp(items);
+});
+
+function drawCmp(items) {
+  $("cmp").innerHTML = items.map(([lab, ai, me, u]) => {
+    const f = v => v === null ? '<span class="unk" style="font-size:18px">unknown</span>' : esc(v) + u;
+    const d = ai !== null && me !== null ? `<p class="small" style="margin:10px 0 0">Difference: ${esc(Math.round((ai - me) * 10) / 10)}${u} (your AI minus you)</p>` : "";
+    return `<div class="card"><div class="who">${esc(lab)}</div><div style="display:flex;gap:28px;flex-wrap:wrap"><div><div class="who">Your AI</div><div class="big">${f(ai)}</div></div><div><div class="who">You</div><div class="big">${f(me)}</div></div></div>${d}</div>`;
+  }).join("");
+}
+})();
+</script>
+</body>
+</html>
