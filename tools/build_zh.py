@@ -162,6 +162,8 @@ PER_PAGE = {
     "links.html": [
         ('<h2 class="section-title">Useful Links</h2>', '<h2 class="section-title">实用链接</h2>'),
         ('<h3>Data</h3>', '<h3>数据</h3>'),
+        ('<p>Write locally. Test synthetically. Run at DST. 100,000 made-up people in files shaped like Statistics Denmark&rsquo;s research registers, with the real dataset names, variable names and codes, for writing and testing the first version of your code.</p>',
+         '<p>本地编写，合成数据上测试，到 DST 运行。10 万个虚构的人，写成和丹麦统计局研究登记库同样形状的文件，数据集名称、变量名和代码都是真实的，用来写出并测试第一版代码。</p>'),
         ('<p>A field guide to economics published with Danish administrative data: summaries of Top 5, AEJ, <em>Review of Economics and Statistics</em>, <em>Economic Journal</em>, <em>Journal of Labor Economics</em> and <em>Journal of Public Economics</em> papers built on Danish registers, the same papers grouped by theme, and a variable map of the registers at the individual and firm level.</p>',
          '<p>一份面向经济学研究者的丹麦行政登记数据指南：汇总了发表在五大顶刊、AEJ、<em>Review of Economics and Statistics</em>、<em>Economic Journal</em>、<em>Journal of Labor Economics</em> 和 <em>Journal of Public Economics</em> 上、基于丹麦登记数据的论文，并按主题分类，另附个人层面与企业层面登记数据的变量地图（网站为英文）。</p>'),
         ('<h3>Econometrics</h3>', '<h3>计量经济学</h3>'),
